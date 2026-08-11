@@ -35,6 +35,7 @@ TERMINATION_KQS = ['KQ-48-04', 'KQ-49-04', 'KQ-48-05', 'KQ-49-05']
 BD_REPORT_SHEET_NAME = 'БД_КИП'
 BD_REPORT_HEADER_NO = 2
 
+CUMULATIVE_REPORT_SHEET_NAME = 'Кабель'
 CUMULATIVE_REPORT_HEADER_NO = 2
 
 
@@ -58,13 +59,20 @@ class CumulativeReportTransformer:
             raise ValueError('Файл не загружен.')
 
         file_name = list(uploaded.keys())[0]
-
         allowed_extensions = ('.xlsx', '.xlsb')
         if not file_name.lower().endswith(allowed_extensions):
             raise ValueError('Загруженный файл не является отчетом в формате .xlsx / .xlsb')
+        
+        try:
+            sheet_names = pd.ExcelFile(file_name).sheet_names
+            if not CUMULATIVE_REPORT_SHEET_NAME in sheet_names:
+                raise ValueError(f'Лист {CUMULATIVE_REPORT_SHEET_NAME} не найден в документе.')
+        except Exception as e:
+            raise ValueError('Не удалось прочитать файл.')
 
         self.df_cumulative_report_result = pd.read_excel(
             file_name,
+            sheet_name=CUMULATIVE_REPORT_SHEET_NAME,
             header=CUMULATIVE_REPORT_HEADER_NO
         )
         return self
@@ -257,5 +265,5 @@ def main():
     rep_transformer.apply_rules()
     rep_transformer.download_final_result()
 
-
-main()
+if __name__ == '__main__':
+    main()
