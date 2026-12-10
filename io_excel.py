@@ -9,5 +9,5 @@ def load_excel(path, sheet=0, header=0, skiprows=None):
         header=header,
         skiprows=skiprows,
     )
-    df.columns = df.columns.str.strip()
+    df.columns = df.columns.astype(str).str.strip()
     return df
