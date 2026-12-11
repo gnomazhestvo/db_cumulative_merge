@@ -10,11 +10,11 @@ from config import (
 
 def merge_reports(db_report, cumulative_report):
     """Объединяет отчет-БД заказчика и накопительную ведомость по кабелю."""
-    cumulative_report_keys = (
-        CUMULATIVE_REPORT_ADDED_COLUMNS+[CUMULATIVE_REPORT_KEY]
+    cumulative_report_columns = (
+        CUMULATIVE_REPORT_ADDED_COLUMNS + [CUMULATIVE_REPORT_KEY]
     )
     merged_report = db_report[DB_REPORT_COLUMNS].merge(
-        cumulative_report[cumulative_report_keys],
+        cumulative_report[cumulative_report_columns],
         left_on=DB_REPORT_KEY,
         right_on=CUMULATIVE_REPORT_KEY,
         how='inner',

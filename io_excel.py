@@ -11,3 +11,8 @@ def load_excel(path, sheet=0, header=0, skiprows=None):
     )
     df.columns = df.columns.astype(str).str.strip()
     return df
+
+
+def save_report(df, output_path):
+    """Сохраняет датафрейм в Excel."""
+    df.to_excel(output_path, index=False)
